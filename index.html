@@ -809,7 +809,7 @@
     'Quotations':['Date','Quotation No','Category','Client','Client Email','Items','Items Subtotal (LKR)','Delivery Cost (LKR)','Quotation Total (LKR)','50% Advance (LKR)','Quotation PDF','Drive PDF File ID','Last Synced','Month Key']
   };
   let cloudToken=null;
-  let cloudState=(()=>{try{return JSON.parse(localStorage.getItem('47_cloud_workspace')||'{}')}catch{return {}}})();
+  const preferredCloudWorkspace={email:'keshewa.edirisinghe@gmail.com',rootFolderId:'1NVht8DwCQI4Atvlm-rhKE2ijXH7UN02Q',invoiceFolderId:'12v30wpCjfc5WRz__TJocFbA237OcH3Bh',quoteFolderId:'1ubCSnIUqLX9aTRRuD0gp7DDOi6UmPxjL',sheetId:'1JIwySaAmm5ojDPK6sMMsWhsqKCUO8Lt_hlyUa3MN7c8',sheetTabs:{HOME:0,Orders:1187553656,'Sales Ledger':127938851,Quotations:889965208},schemaVersion:5,schemaReady:true};let cloudState=(()=>{let saved={};try{saved=JSON.parse(localStorage.getItem('47_cloud_workspace')||'{}')||{}}catch{}return {...saved,...preferredCloudWorkspace};})();
   const cloudSaveState=()=>{localStorage.setItem('47_cloud_workspace',JSON.stringify(cloudState));cloudUpdateLinks();};
   const sheetA1=(tab,range)=>`'${tab.replaceAll("'","''")}'!${range}`;
   const sheetUrl=id=>`https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/edit`;
